@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Governance and funding</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d0d0d;text-decoration:none}a:hover{color:#0d0d0d;text-decoration:underline;text-underline-offset:5px}
+h1{font-family:Anton,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:1.02}
+</style>
+</head>
+<body style="margin:0">
+<div id="app"></div>
+<template id="page">
+<div style="width: 100%; min-height: 900px; box-sizing: border-box; background: #e9eae4; color: #0d0d0d; font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 56px"><a href="index.html" style="display: inline-flex; align-items: center; min-height: 44px; font-family: Anton, sans-serif; font-size: 30px; letter-spacing: 0.04em">IDEAL</a><nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 36px; font-size: 16px; font-weight: 500"><a href="framework.html" style="display: inline-flex; align-items: center; min-height: 44px">Framework</a><a href="impact.html" style="display: inline-flex; align-items: center; min-height: 44px">Our impact</a><a href="education.html" style="display: inline-flex; align-items: center; min-height: 44px">Education</a><a href="advisory.html" style="display: inline-flex; align-items: center; min-height: 44px">Advisory</a><button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menu }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #0d0d0d; font: inherit; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; cursor: pointer">About us</button><a href="index.html#join" style="display: inline-flex; align-items: center; min-height: 44px">Join</a></nav></header><sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}"><nav aria-label="About us" style="border-top: 1px solid #0d0d0d; background: #f6f7f2; padding: 40px 56px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px"><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><strong style="font-size: 18px; margin-bottom: 10px">About IDEAL</strong><a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px">Who we are</a><a href="goal.html" style="display: inline-flex; align-items: center; min-height: 44px">Our goal</a><a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px">Our history</a></div><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><strong style="font-size: 18px; margin-bottom: 10px">Our people</strong><a href="people.html" style="display: inline-flex; align-items: center; min-height: 44px">All our people</a><a href="council.html" style="display: inline-flex; align-items: center; min-height: 44px">International Council</a><a href="executive-team.html" style="display: inline-flex; align-items: center; min-height: 44px">Executive team</a><a href="communications-team.html" style="display: inline-flex; align-items: center; min-height: 44px">Communications team</a><a href="extensions.html" style="display: inline-flex; align-items: center; min-height: 44px">Extension members</a></div><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><strong style="font-size: 18px; margin-bottom: 10px">Our funding</strong><a href="funding.html" style="display: inline-flex; align-items: center; min-height: 44px">Governance and funding</a></div><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><strong style="font-size: 18px; margin-bottom: 10px">Our work</strong><a href="framework.html" style="display: inline-flex; align-items: center; min-height: 44px">The IDEAL Framework</a><a href="ideal-d.html" style="display: inline-flex; align-items: center; min-height: 44px">Projects</a></div><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><strong style="font-size: 18px; margin-bottom: 10px">Contact us</strong><a href="advisory.html" style="display: inline-flex; align-items: center; min-height: 44px">Advisory service</a></div></nav></sc-if><div style="border-top: 1px solid #0d0d0d; padding: 4px 56px; display: flex; gap: 20px; align-items: center; font-size: 16px"><a href="index.html" style="display: inline-flex; align-items: center; min-height: 44px">Home</a><span>›</span><a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px">About us</a><span>›</span><span>Governance and funding</span></div><section style="border-bottom: 1px solid #0d0d0d; padding: 72px 56px 40px"><div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 80px; align-items: flex-start"><div style="flex: 1; min-width: 0"><h1 style="font-size: 80px">How IDEAL is funded and governed</h1></div><div data-picture-slot="" style="flex: none; width: 400px; height: 400px; box-sizing: border-box; display: flex; align-items: flex-end; padding: 16px; background: #c9cac3; font-size: 14px; font-weight: 500">Black and white photo: a Council meeting</div></div></section>
+<section style="padding: 40px 56px 80px"><div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px"><div style="background: #f6f7f2; padding: 32px"><p style="margin: 0; max-width: 780px; font-size: 20px; line-height: 1.7">IDEAL is managed through IDEAL Innovation UK CIC, a non-profit community interest company. Our work is made possible by the time, expertise and generosity of our contributors and supporting organisations.</p></div><div style="display: flex; flex-direction: column; gap: 22px; max-width: 760px"><h2 style="margin: 24px 0 0; font-size: 34px; font-weight: 400; line-height: 1.25">Where did IDEAL’s funding come from?</h2><p style="margin: 0; font-size: 18px; line-height: 1.7">IDEAL grew from meetings of surgeons and research methodologists at Balliol College, Oxford, in 2007–2008. In March 2020, following a grant from the University of Oxford, Professor Peter McCulloch established IDEAL Innovation UK CIC to manage it.</p><a href="about.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; text-decoration: underline; text-underline-offset: 5px">Read more about our history</a><h2 style="margin: 24px 0 0; font-size: 34px; font-weight: 400; line-height: 1.25">How we are funded today</h2><p style="margin: 0; font-size: 18px; line-height: 1.7">The Collaboration is sustained by the time, expertise and generosity of its contributors and supporting organisations.</p><h2 style="margin: 24px 0 0; font-size: 34px; font-weight: 400; line-height: 1.25">How we are governed</h2><p style="margin: 0; font-size: 18px; line-height: 1.7">The <a href="council.html" style="text-decoration: underline; text-underline-offset: 4px">IDEAL Council</a> sets strategy and oversees the <a href="framework.html" style="text-decoration: underline; text-underline-offset: 4px">Framework</a>, its <a href="extensions.html" style="text-decoration: underline; text-underline-offset: 4px">extensions</a> and <a href="advisory.html" style="text-decoration: underline; text-underline-offset: 4px">advisory service</a>. Members meet quarterly to plan and review work, with decisions taken collectively.</p><p style="margin: 0; font-size: 18px; line-height: 1.7">Specialist advisers contribute expertise, receive Council papers and may join meetings for up to three years.</p></div><div style="display: flex; flex-direction: column; gap: 22px"><h2 style="margin: 24px 0 0; font-size: 34px; font-weight: 400; line-height: 1.25">Our supporters</h2><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px"><div data-picture-slot="" style="height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; background: #c9cac3; font-size: 15px; font-weight: 700">University of Oxford logo</div><div data-picture-slot="" style="height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; background: #c9cac3; font-size: 15px; font-weight: 700">Supporter logo</div><div data-picture-slot="" style="height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; background: #c9cac3; font-size: 15px; font-weight: 700">Supporter logo</div><div data-picture-slot="" style="height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; background: #c9cac3; font-size: 15px; font-weight: 700">Supporter logo</div><div data-picture-slot="" style="height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; background: #c9cac3; font-size: 15px; font-weight: 700">Supporter logo</div></div></div><div style="background: #d6d7d0; padding: 32px; margin-top: 24px; display: flex; flex-direction: column; gap: 28px"><h2 style="margin: 0; font-size: 34px; font-weight: 400">Further reading</h2><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px"><div style="background: #ffffff; padding: 24px; display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px">Team</span><h3 style="margin: 0; font-size: 24px; font-weight: 500">International Council</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Meet the members who set IDEAL’s strategy.</p><a href="council.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; text-decoration: underline; text-underline-offset: 5px">Read more</a></div><div style="background: #ffffff; padding: 24px; display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px">Team</span><h3 style="margin: 0; font-size: 24px; font-weight: 500">Executive team</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">The people leading IDEAL’s meetings and webinars.</p><a href="executive-team.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; text-decoration: underline; text-underline-offset: 5px">Read more</a></div><div style="background: #ffffff; padding: 24px; display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px">Information</span><h3 style="margin: 0; font-size: 24px; font-weight: 500">Who we are</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Our story, purpose and history since 2007.</p><a href="about.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; text-decoration: underline; text-underline-offset: 5px">Read more</a></div><div style="background: #ffffff; padding: 24px; display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px">Information</span><h3 style="margin: 0; font-size: 24px; font-weight: 500">Our goal</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">What IDEAL wants to achieve and how we get there.</p><a href="goal.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; text-decoration: underline; text-underline-offset: 5px">Read more</a></div></div></div></div></section>
+</div>
+</template>
+<script>
+/* Tiny renderer for the IDEAL pages: fills {{ }} placeholders, repeats and shows blocks, and updates in place. */
+class DCLogic {
+  constructor() { this.state = {}; }
+  setState(change) { Object.assign(this.state, change); render(); }
+}
+var component, template, root;
+function lookup(scope, path) {
+  return path.replace(/[{}]/g, '').trim().split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, scope);
+}
+function fill(scope, text) {
+  return text.replace(/\{\{(.*?)\}\}/g, function (m, p) { var v = lookup(scope, p); return v == null ? '' : v; });
+}
+function build(node, scope) {
+  if (node.nodeType === 3) { node.textContent = fill(scope, node.textContent); return; }
+  if (node.nodeType !== 1) return;
+  var tag = node.tagName.toLowerCase(), group = document.createDocumentFragment();
+  if (tag === 'sc-for') {
+    (lookup(scope, node.getAttribute('list')) || []).forEach(function (item) {
+      var copy = node.cloneNode(true), inner = Object.assign({}, scope);
+      inner[node.getAttribute('as')] = item;
+      Array.from(copy.childNodes).forEach(function (c) { group.appendChild(c); build(c, inner); });
+    });
+    node.replaceWith(group); return;
+  }
+  if (tag === 'sc-if') {
+    if (!lookup(scope, node.getAttribute('value'))) { node.remove(); return; }
+    Array.from(node.childNodes).forEach(function (c) { group.appendChild(c); build(c, scope); });
+    node.replaceWith(group); return;
+  }
+  Array.from(node.attributes).forEach(function (a) {
+    if (a.name === 'ref') { node._ref = lookup(scope, a.value); node.removeAttribute(a.name); }
+    else if (a.name.indexOf('on') === 0) { node['_' + a.name] = lookup(scope, a.value); node.removeAttribute(a.name); }
+    else if (a.value.indexOf('{{') >= 0) node.setAttribute(a.name, fill(scope, a.value));
+  });
+  Array.from(node.childNodes).forEach(function (c) { build(c, scope); });
+}
+var EVENTS = ['onclick', 'oninput', 'onchange', 'onsubmit', 'onkeydown'];
+function wire(el) {
+  if (el.nodeType !== 1) return;
+  EVENTS.forEach(function (e) { if (el['_' + e]) el[e] = el['_' + e]; });
+  if (el._ref && !el._done) { el._done = true; el._ref(el); }
+  Array.from(el.children).forEach(wire);
+}
+/* Update the live page to match the new one, keeping existing elements (so images and scroll stay put). */
+function patch(parent, next) {
+  var old = Array.from(parent.childNodes), fresh = Array.from(next.childNodes);
+  fresh.forEach(function (n, i) {
+    var o = old[i];
+    if (!o) { parent.appendChild(n); wire(n); return; }
+    if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { parent.replaceChild(n, o); wire(n); return; }
+    if (o.nodeType === 3) { if (o.textContent !== n.textContent) o.textContent = n.textContent; return; }
+    if (o.nodeType !== 1) return;
+    Array.from(o.attributes).forEach(function (a) { if (!n.hasAttribute(a.name) && a.name !== 'open') o.removeAttribute(a.name); });
+    Array.from(n.attributes).forEach(function (a) { if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); });
+    EVENTS.forEach(function (e) { o[e] = n['_' + e] || null; });
+    patch(o, n);
+  });
+  old.slice(fresh.length).forEach(function (o) { parent.removeChild(o); });
+}
+function render() {
+  var t = document.createElement('template');
+  t.innerHTML = template;
+  var scope = component.renderVals();
+  Array.from(t.content.childNodes).forEach(function (n) { build(n, scope); });
+  patch(root, t.content);
+}
+function mount(Logic) {
+  root = document.getElementById('app');
+  template = document.getElementById('page').innerHTML.trim();
+  component = new Logic();
+  render();
+  if (location.hash) { var target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
+}
+</script>
+<script>
+class Component extends DCLogic {
+renderVals() { var self = this, st = this.state || {}; return { menu: !!st.menu, toggleMenu: function () { self.setState({ menu: !(self.state || {}).menu }); } }; }
+}
+mount(Component);
+</script>
+</body>
+</html>
