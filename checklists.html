@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklists · IDEAL</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#211c20;text-decoration:none}a:hover{color:#5b153d;text-decoration:underline;text-underline-offset:5px}
+h1{font-family:Anton,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:1.02}
+footer input::placeholder{color:#d9c3ce}
+footer .go{transition:opacity .2s}footer form:has(input:placeholder-shown) .go{opacity:0;visibility:hidden}
+
+.dd{position:relative;padding:14px 0;margin:-14px 0}
+.dd-panel{position:absolute;left:-18px;top:100%;background:#f8f8f4;box-shadow:0 10px 24px rgba(33,28,32,.16);padding:8px 0;display:flex;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s;text-align:left;z-index:30}
+.dd-right .dd-panel{left:auto;right:-18px}
+.dd:hover .dd-panel,.dd:has(:focus-visible) .dd-panel{visibility:visible;opacity:1}
+.dd-col{display:flex;flex-direction:column}
+.dd-col a{color:#211c20;font-size:14px;font-weight:400;line-height:32px;padding:0 18px;white-space:nowrap}
+.dd-col a:hover{color:#5b153d;background:#e9eae4;text-decoration:none}
+.dd-sub{position:relative}
+.dd-col .dd-sub>a{display:flex;justify-content:space-between;gap:24px}
+.dd-fly{position:absolute;left:100%;top:-8px;background:#f8f8f4;box-shadow:0 10px 24px rgba(33,28,32,.16);padding:8px 0;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+.dd-right .dd-fly{left:auto;right:100%}
+.dd-sub:hover>.dd-fly,.dd-sub:has(:focus-visible)>.dd-fly{visibility:visible;opacity:1}
+.dd-sub:hover>a{color:#5b153d;background:#e9eae4}
+</style>
+<style id="phone">
+.menu-btn{display:none}
+@media (max-width:760px){
+#app *:not(.track):not(.track *){min-width:0!important;max-width:100%!important}
+#app [style*="display: flex"]:not(.track):not(.marquee *):not([style*="flex-direction: column"]){flex-wrap:wrap}
+#app [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+#app section{padding-left:20px!important;padding-right:20px!important;height:auto!important;min-height:0!important}
+#app section [style*="padding: 64px"],#app section [style*="padding: 56px"],#app form[style*="padding: 56px"]{padding:28px 20px!important}
+#app section[style*="padding: 72px"],#app section[style*="padding: 80px"],#app section[style*="padding: 88px"]{padding-top:44px!important;padding-bottom:44px!important}
+#app footer{padding-left:20px!important;padding-right:20px!important}
+#app h1{font-size:44px!important;line-height:1.08!important;overflow-wrap:break-word}
+#app h2{font-size:32px!important;line-height:1.15!important}
+#app p{overflow-wrap:break-word}
+#app div:has(> aside){flex-direction:column!important;flex-wrap:nowrap!important}
+#app aside{flex:0 0 auto!important;width:auto!important;position:static!important;border-right:0!important}
+#app aside nav[aria-label="Library"]{flex-direction:row!important;flex-wrap:wrap!important;padding:0 8px}
+#app aside:has(nav[aria-label="Library"]){padding:8px 0!important}
+#app aside nav[aria-label="Library"] a{padding:0 12px!important;min-height:44px!important}
+#app [style*="position: sticky"]:not(header){position:static!important}
+#app div[style*="flex: none; width:"]:not(li div){flex:1 1 100%!important;width:100%!important;padding-top:0!important}
+#app svg[style*="right: -110px"]{display:none}
+#app [aria-label="Close announcement"]{width:40px!important;right:4px!important}
+#app div:has(> [aria-label="Close announcement"]){padding-left:16px!important;padding-right:48px!important}
+#app header{padding:8px 20px!important;gap:0!important;justify-content:space-between!important}
+#app header .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+#app header nav[aria-label="Main"]{display:none!important}
+body.menu-open #app header nav[aria-label="Main"]{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;width:100%;gap:0!important}
+body.menu-open #app header nav a{width:100%;min-height:44px!important;display:flex!important;align-items:center}
+body.menu-open #app header .dd{display:block!important;width:100%}
+body.menu-open #app header .dd-panel{position:static!important;display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;box-shadow:none!important;background:transparent!important;padding:0 0 0 16px!important}
+body.menu-open #app header .dd-panel a{color:#fff!important;background:transparent!important;font-weight:400}
+body.menu-open #app header .dd-fly,body.menu-open #app header .dd-sub span[aria-hidden]{display:none!important}
+#stage{scroll-margin-top:66px!important}
+#app nav[aria-label="Breadcrumb"]{padding-left:20px!important;padding-right:20px!important}
+#app [style*="flex-wrap: nowrap"]:not(.track):has(> h2){flex-direction:column!important;gap:20px!important}
+#app [style*="flex-wrap: nowrap"]:not(.track):has(> h2) > *{flex:0 0 auto!important;width:100%!important}
+#app [style*="grid-template-columns: repeat(6"]{grid-template-columns:repeat(3,minmax(0,1fr))!important;height:auto!important;row-gap:8px}
+#app button.step{height:96px!important;padding:12px!important;border-radius:12px!important}
+#app button.step span:first-child{font-size:36px!important}
+#app button.step span+span{font-size:13px!important;line-height:1.25}
+#app button.step + button.step{margin:0}
+#app li[style*="display: flex"]{flex-wrap:nowrap!important;gap:14px!important}
+#app nav:not([aria-label="Main"]):not([aria-label="Library"]):not(header nav){row-gap:0!important;padding-left:20px!important;padding-right:20px!important}
+#app nav:not([aria-label="Main"]):not([aria-label="Library"]) > div{row-gap:0!important;column-gap:20px!important}
+#app [style*="padding: 0 56px"],#app [style*="padding: 16px 56px"],#app [style*="padding: 24px 56px"]{padding-left:20px!important;padding-right:20px!important}
+body.menu-open #app header{position:fixed!important;height:auto!important;margin:0!important;transition:none!important;top:0;left:0;right:0;bottom:0;z-index:60!important;background:#5b153d!important;color:#fff!important;overflow:auto;align-content:flex-start;align-items:center}
+body.menu-open #app header a,body.menu-open #app header .menu-btn{color:#fff!important}
+#app article[style*="height: 440px"]{flex-direction:column!important;flex-wrap:nowrap!important;height:auto!important}
+#app article[style*="height: 440px"] > div:first-child{flex:0 0 220px!important;width:100%!important}
+#app article[style*="height: 440px"] > div + div{flex:0 0 auto!important;padding:24px 20px!important}
+#numbers > div{display:grid!important;grid-template-columns:1fr 1fr!important;row-gap:32px!important}
+#numbers span[style*="font-size: 64px"]{font-size:48px!important}
+}
+</style>
+</head>
+<body style="margin:0">
+<div id="app"></div>
+<template id="page">
+<div style="width: 100%; min-height: 900px; box-sizing: border-box; background: #e9eae4; color: #211c20; font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; display: flex; flex-direction: column">
+<div style="display: {{ barShow }}; position: relative; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 24px; box-sizing: border-box; min-height: 44px; padding: 8px 64px; background: #5b153d; color: #ffffff; font-size: 15px"><span>AI-PRISM: evaluating clinical AI across its life cycle · Wednesday 6 January, 18:00 UK</span><a href="https://events.teams.microsoft.com/event/e274fc00-4fdf-481f-90c9-e1108c9cec8e@37c354b2-85b0-47f5-b222-07b48d774ee3/registration" target="_blank" rel="noreferrer" style="color: #ffffff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px">Register →</a><button type="button" onClick="{{ closeBar }}" aria-label="Close announcement" style="position: absolute; right: 16px; top: 0; bottom: 0; width: 44px; border: 0; background: transparent; color: #ffffff; font: inherit; font-size: 22px; cursor: pointer">×</button></div><header style="position: sticky; top: 0; z-index: 20; background: #5b153d; color: #ffffff; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding: 10px 56px"><a href="index.html" style="color: #ffffff; font-family: Anton, sans-serif; font-size: 30px; letter-spacing: 0.04em"><svg width="118" height="36" viewBox="0 0 134 41" aria-hidden="true" fill="#ffffff"><path d="M41.8605 40.8537L24.1669 5.75405H59.5542Z M17.6937 0L35.3873 35.3873H0Z M66.3153 0L84.2967 35.3873H48.334Z M90.77 40.8537L73.0763 5.75405H108.464Z M115.225 0L133.206 35.3873H97.2432Z"></path></svg></a><button type="button" class="menu-btn" aria-expanded="false">Menu</button><nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 36px; font-size: 16px; font-weight: 500"><div class="dd"><a href="framework.html" style="color: #ffffff; display: inline-flex; align-items: center; min-height: 44px">Framework</a><div class="dd-panel"><div class="dd-col"><div class="dd-sub"><a href="framework.html"><span>Overview</span><span aria-hidden="true">›</span></a><div class="dd-fly"><div class="dd-col"><a href="stage-0.html">Stage 0: Preclinical</a><a href="stage-1.html">Stage 1: Idea</a><a href="stage-2a.html">Stage 2a: Development</a><a href="stage-2b.html">Stage 2b: Exploration</a><a href="stage-3.html">Stage 3: Assessment</a><a href="stage-4.html">Stage 4: Long-term study</a></div></div></div><div class="dd-sub"><a href="framework.html#projects"><span>Projects</span><span aria-hidden="true">›</span></a><div class="dd-fly"><div class="dd-col"><a href="ideal-d.html">IDEAL-D</a><a href="decide-ai.html">DECIDE-AI</a><a href="robotics.html">IDEAL Robotics</a><a href="bci.html">IDEAL BCI</a><a href="ideal-t.html">IDEAL-T</a><a href="global.html">IDEAL Global</a><a href="sqa.html">IDEAL SQA</a></div></div></div></div></div></div><div class="dd"><a href="impact.html" style="color: #ffffff; display: inline-flex; align-items: center; min-height: 44px">Research &amp; impact</a><div class="dd-panel"><div class="dd-col"><a href="impact.html">Impact</a><a href="library.html">IDEAL Library</a></div></div></div><a href="education.html" style="color: #ffffff; display: inline-flex; align-items: center; min-height: 44px">Education</a><a href="advisory.html" style="color: #ffffff; display: inline-flex; align-items: center; min-height: 44px">Advisory</a><div class="dd dd-right"><a href="about.html" style="color: #ffffff; display: inline-flex; align-items: center; min-height: 44px">About us</a><div class="dd-panel"><div class="dd-col"><a href="goal.html">Our goal</a><div class="dd-sub"><a href="people.html"><span>Our people</span><span aria-hidden="true">‹</span></a><div class="dd-fly"><div class="dd-col"><a href="council.html">International Council</a><a href="executive-team.html">Executive team</a><a href="communications-team.html">Communications team</a><a href="extensions.html">Project members</a></div></div></div><a href="funding.html">How we are funded</a></div></div></div><a href="index.html#join" style="color: #ffffff; display: inline-flex; align-items: center; min-height: 44px">Join</a></nav></header><nav aria-label="Breadcrumb" style="padding: 4px 56px; background: #5b153d"><div style="width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><a href="index.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">Home</a><span aria-hidden="true" style="color: #f0a9c4">›</span><a href="education.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">Education</a><span aria-hidden="true" style="color: #f0a9c4">›</span><span aria-current="page" style="color: #f0a9c4">Checklists</span></div></nav><section style="background: #5b153d; color: #ffffff; padding: 56px"><div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px"><h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.08; font-size: 64px">Checklists</h1><a href="https://kajanresearch-glitch.github.io/ideal-website/checklists/ideal-checklists.zip" download style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; min-width: 220px; padding: 0 24px; font-size: 16px; font-weight: 700; background: #f8f8f4; color: #5b153d">Download all ↓</a></div></section><section style="padding: 56px 56px 96px"><div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 24px 32px; background: #f8f8f4"><span style="flex: 0 0 72px; font-family: Anton, sans-serif; font-size: 48px; line-height: 1; color: #5b153d">0</span><div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><a href="stage-0.html" style="font-size: 22px; font-weight: 700; color: #211c20">Preclinical</a><span style="font-size: 16px; line-height: 1.5; color: #5d5759">Is there enough evidence to justify first use in patients?</span></div><a href="https://kajanresearch-glitch.github.io/ideal-website/checklists/stage-0-checklist.pdf" download="IDEAL-stage-0-checklist.pdf" aria-label="Download the Stage 0 checklist, PDF" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; min-width: 220px; padding: 0 24px; font-size: 16px; font-weight: 700; background: #5b153d; color: #ffffff">Download PDF ↓</a></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 24px 32px; background: #f8f8f4"><span style="flex: 0 0 72px; font-family: Anton, sans-serif; font-size: 48px; line-height: 1; color: #5b153d">1</span><div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><a href="stage-1.html" style="font-size: 22px; font-weight: 700; color: #211c20">Idea</a><span style="font-size: 16px; line-height: 1.5; color: #5d5759">What happens to the first patients who receive it?</span></div><a href="https://kajanresearch-glitch.github.io/ideal-website/checklists/stage-1-checklist.pdf" download="IDEAL-stage-1-checklist.pdf" aria-label="Download the Stage 1 checklist, PDF" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; min-width: 220px; padding: 0 24px; font-size: 16px; font-weight: 700; background: #5b153d; color: #ffffff">Download PDF ↓</a></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 24px 32px; background: #f8f8f4"><span style="flex: 0 0 72px; font-family: Anton, sans-serif; font-size: 48px; line-height: 1; color: #5b153d">2a</span><div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><a href="stage-2a.html" style="font-size: 22px; font-weight: 700; color: #211c20">Development</a><span style="font-size: 16px; line-height: 1.5; color: #5d5759">How should the innovation be refined after Stage 1?</span></div><a href="https://kajanresearch-glitch.github.io/ideal-website/checklists/stage-2a-checklist.pdf" download="IDEAL-stage-2a-checklist.pdf" aria-label="Download the Stage 2a checklist, PDF" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; min-width: 220px; padding: 0 24px; font-size: 16px; font-weight: 700; background: #5b153d; color: #ffffff">Download PDF ↓</a></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 24px 32px; background: #f8f8f4"><span style="flex: 0 0 72px; font-family: Anton, sans-serif; font-size: 48px; line-height: 1; color: #5b153d">2b</span><div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><a href="stage-2b.html" style="font-size: 22px; font-weight: 700; color: #211c20">Exploration</a><span style="font-size: 16px; line-height: 1.5; color: #5d5759">How does the innovation perform more widely, and how should it be compared with existing treatment?</span></div><a href="https://kajanresearch-glitch.github.io/ideal-website/checklists/stage-2b-checklist.pdf" download="IDEAL-stage-2b-checklist.pdf" aria-label="Download the Stage 2b checklist, PDF" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; min-width: 220px; padding: 0 24px; font-size: 16px; font-weight: 700; background: #5b153d; color: #ffffff">Download PDF ↓</a></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 24px 32px; background: #f8f8f4"><span style="flex: 0 0 72px; font-family: Anton, sans-serif; font-size: 48px; line-height: 1; color: #5b153d">3</span><div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><a href="stage-3.html" style="font-size: 22px; font-weight: 700; color: #211c20">Assessment</a><span style="font-size: 16px; line-height: 1.5; color: #5d5759">How do its benefits and harms compare with current treatment?</span></div><a href="https://www.consort-spirit.org/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; min-width: 220px; padding: 0 24px; font-size: 16px; font-weight: 700; border: 2px solid #5b153d; color: #5b153d">CONSORT and SPIRIT ↗</a></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 24px 32px; background: #f8f8f4"><span style="flex: 0 0 72px; font-family: Anton, sans-serif; font-size: 48px; line-height: 1; color: #5b153d">4</span><div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><a href="stage-4.html" style="font-size: 22px; font-weight: 700; color: #211c20">Long-term study</a><span style="font-size: 16px; line-height: 1.5; color: #5d5759">What happens during longer-term, routine use?</span></div><a href="https://kajanresearch-glitch.github.io/ideal-website/checklists/stage-4-checklist.pdf" download="IDEAL-stage-4-checklist.pdf" aria-label="Download the Stage 4 checklist, PDF" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; min-width: 220px; padding: 0 24px; font-size: 16px; font-weight: 700; background: #5b153d; color: #ffffff">Download PDF ↓</a></div></div></section><footer style="background: #5b153d; color: #e9eae4; padding: 88px 56px"><div style="width: 100%; max-width: 1200px; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px"><form onSubmit="{{ keepUp }}" style="display: flex; flex-direction: column; gap: 16px; margin: 0"><div style="display: flex; align-items: flex-end; gap: 16px"><label style="display: flex; flex-direction: column; gap: 16px; font-size: 18px"><span style="padding-left: 16px">Keep up to date</span><span style="display: flex; align-items: center; gap: 14px; box-sizing: border-box; width: 380px; height: 60px; padding: 0 8px 0 22px; border: 1px solid rgba(233,234,228,0.45); border-radius: 999px"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="#e9eae4" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="20" height="16" rx="1"></rect><path d="M2 3l9 7 9-7"></path></svg><input type="email" name="email" required="" placeholder="Your email" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: #e9eae4; font: inherit; font-size: 17px"></span></label><button type="submit" class="go" aria-label="Sign up for updates" style="flex: none; width: 60px; height: 60px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 999px; background: #f8f8f4; color: #5b153d; cursor: pointer"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="#5b153d" stroke-width="2" aria-hidden="true"><path d="M1 9h19M12 1l8 8-8 8"></path></svg></button></div><span role="status" style="display: {{ sentShow }}; padding-left: 16px; font-size: 14px">Send the email that opens to finish signing up.</span></form><nav aria-label="Follow IDEAL" style="display: flex; gap: 44px; font-size: 18px; min-height: 60px; align-items: center"><a href="#" style="color: #e9eae4; display: inline-flex; align-items: center; min-height: 44px">X (Twitter)</a><a href="https://www.linkedin.com/company/the-ideal-collaboration/" target="_blank" rel="noreferrer" style="color: #e9eae4; display: inline-flex; align-items: center; min-height: 44px">LinkedIn</a><a href="#" style="color: #e9eae4; display: inline-flex; align-items: center; min-height: 44px">Instagram</a><a href="#" style="color: #e9eae4; display: inline-flex; align-items: center; min-height: 44px">Spotify</a><a href="mailto:idealinnovationukcic@gmail.com" style="color: #e9eae4; display: inline-flex; align-items: center; min-height: 44px">Email</a></nav></div></footer>
+</div>
+</template>
+<script>
+/* Tiny renderer for the IDEAL pages: fills {{ }} placeholders, repeats and shows blocks, and updates in place. */
+class DCLogic {
+  constructor() { this.state = {}; }
+  setState(change) { if (change.barClosed) remember('1'); Object.assign(this.state, change); render(); }
+}
+var component, template, root;
+/* A closed announcement stays closed from page to page, and comes back on reload. */
+function remember(value) { try { if (value) sessionStorage.setItem('barClosed', value); else sessionStorage.removeItem('barClosed'); } catch (e) {} }
+function remembered() { try { return sessionStorage.getItem('barClosed') === '1'; } catch (e) { return false; } }
+addEventListener('pageshow', function (e) { if (e.persisted && component && remembered()) component.setState({ barClosed: true }); });
+function lookup(scope, path) {
+  return path.replace(/[{}]/g, '').trim().split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, scope);
+}
+function fill(scope, text) {
+  return text.replace(/\{\{(.*?)\}\}/g, function (m, p) { var v = lookup(scope, p); return v == null ? '' : v; });
+}
+function build(node, scope) {
+  if (node.nodeType === 3) { node.textContent = fill(scope, node.textContent); return; }
+  if (node.nodeType !== 1) return;
+  var tag = node.tagName.toLowerCase(), group = document.createDocumentFragment();
+  if (tag === 'sc-for') {
+    (lookup(scope, node.getAttribute('list')) || []).forEach(function (item) {
+      var copy = node.cloneNode(true), inner = Object.assign({}, scope);
+      inner[node.getAttribute('as')] = item;
+      Array.from(copy.childNodes).forEach(function (c) { group.appendChild(c); build(c, inner); });
+    });
+    node.replaceWith(group); return;
+  }
+  if (tag === 'sc-if') {
+    if (!lookup(scope, node.getAttribute('value'))) { node.remove(); return; }
+    Array.from(node.childNodes).forEach(function (c) { group.appendChild(c); build(c, scope); });
+    node.replaceWith(group); return;
+  }
+  Array.from(node.attributes).forEach(function (a) {
+    if (a.name === 'ref') { node._ref = lookup(scope, a.value); node.removeAttribute(a.name); }
+    else if (a.name.indexOf('on') === 0) { node['_' + a.name] = lookup(scope, a.value); node.removeAttribute(a.name); }
+    else if (a.value.indexOf('{{') >= 0) node.setAttribute(a.name, fill(scope, a.value));
+  });
+  Array.from(node.childNodes).forEach(function (c) { build(c, scope); });
+}
+var EVENTS = ['onclick', 'oninput', 'onchange', 'onsubmit', 'onkeydown'];
+function wire(el) {
+  if (el.nodeType !== 1) return;
+  EVENTS.forEach(function (e) { if (el['_' + e]) el[e] = el['_' + e]; });
+  if (el._ref && !el._done) { el._done = true; el._ref(el); }
+  Array.from(el.children).forEach(wire);
+}
+/* Update the live page to match the new one, keeping existing elements (so images and scroll stay put). */
+function patch(parent, next) {
+  var old = Array.from(parent.childNodes), fresh = Array.from(next.childNodes);
+  fresh.forEach(function (n, i) {
+    var o = old[i];
+    if (!o) { parent.appendChild(n); wire(n); return; }
+    if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { parent.replaceChild(n, o); wire(n); return; }
+    if (o.nodeType === 3) { if (o.textContent !== n.textContent) o.textContent = n.textContent; return; }
+    if (o.nodeType !== 1) return;
+    /* a new video gets a new frame, so Back still works */
+    if (o.nodeName === 'IFRAME' && o.getAttribute('src') !== n.getAttribute('src')) { parent.replaceChild(n, o); wire(n); return; }
+    Array.from(o.attributes).forEach(function (a) { if (!n.hasAttribute(a.name) && a.name !== 'open') o.removeAttribute(a.name); });
+    Array.from(n.attributes).forEach(function (a) { if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); });
+    EVENTS.forEach(function (e) { o[e] = n['_' + e] || null; });
+    patch(o, n);
+  });
+  old.slice(fresh.length).forEach(function (o) { parent.removeChild(o); });
+}
+function render() {
+  var t = document.createElement('template');
+  t.innerHTML = template;
+  var scope = component.renderVals();
+  Array.from(t.content.childNodes).forEach(function (n) { build(n, scope); });
+  patch(root, t.content);
+}
+function mount(Logic) {
+  root = document.getElementById('app');
+  template = document.getElementById('page').innerHTML.trim();
+  component = new Logic();
+  var nav = performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'reload') remember('');
+  else if (remembered()) component.state = Object.assign({}, component.state, { barClosed: true });
+  render();
+  if (location.hash) { var target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
+}
+</script>
+<script>
+class Component extends DCLogic { renderVals() { var app = this; return Object.assign({}, this.pageVals(), { barShow: this.state && this.state.barClosed ? 'none' : 'flex', closeBar: function () { app.setState({ barClosed: true }); }, sentShow: this.state && this.state.sent ? 'block' : 'none', keepUp: function (e) { e.preventDefault(); var v = e.target.elements.email.value; app.setState({ sent: true }); window.location.href = 'mailto:idealinnovationukcic@gmail.com?subject=' + encodeURIComponent('Keep me up to date') + '&body=' + encodeURIComponent('Please send IDEAL updates to ' + v); } }); }
+pageVals() { return {}; } }
+mount(Component);
+</script>
+<script id="join-forms">
+(function () {
+  var URL_ = '';
+  var US = 'idealinnovationukcic@gmail.com';
+  function say(form, text) {
+    var s = form.querySelector('[role="status"]');
+    if (!s) { s = document.createElement('p'); s.setAttribute('role', 'status'); s.style.cssText = 'margin:0;font-size:15px'; form.appendChild(s); }
+    s.textContent = text; s.style.display = 'block';
+  }
+  document.addEventListener('submit', function (e) {
+    var form = e.target, join = !!form.closest('#join');
+    if (!join && !(form.closest('footer') && form.elements.email)) return;
+    if (!URL_ && !join) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var el = form.elements, data = new URLSearchParams({ email: el.email.value, first: el.first ? el.first.value : '', last: el.last ? el.last.value : '', source: join ? 'join' : 'footer' });
+    if (!URL_) {
+      location.href = 'mailto:' + US + '?subject=' + encodeURIComponent('Join IDEAL') + '&body=' + encodeURIComponent('Name: ' + data.get('first') + ' ' + data.get('last') + '\nEmail: ' + data.get('email'));
+      say(form, 'Send the email that opens to finish joining.');
+      return;
+    }
+    var button = form.querySelector('[type="submit"]'); button.disabled = true;
+    say(form, 'Sending…');
+    fetch(URL_, { method: 'POST', body: data }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok) throw 0;
+      form.reset(); say(form, 'Thanks for joining. Check your inbox.');
+    }).catch(function () { say(form, 'That did not go through. Please email ' + US + '.'); }).then(function () { button.disabled = false; });
+  }, true);
+})();
+</script>
+<script id="phone-menu">
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.menu-btn');
+  if (b) { var open = document.body.classList.toggle('menu-open'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Close' : 'Menu'; return; }
+  if (e.target.closest('header nav a')) { document.body.classList.remove('menu-open'); var m = document.querySelector('.menu-btn'); if (m) m.textContent = 'Menu'; }
+});
+</script>
+</body>
+</html>

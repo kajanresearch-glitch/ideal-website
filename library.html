@@ -238,6 +238,35 @@ pageLabel: 'Page ' + (page + 1) + ' of ' + pages, prev: function () { go(page - 
 }
 mount(Component);
 </script>
+<script id="join-forms">
+(function () {
+  var URL_ = '';
+  var US = 'idealinnovationukcic@gmail.com';
+  function say(form, text) {
+    var s = form.querySelector('[role="status"]');
+    if (!s) { s = document.createElement('p'); s.setAttribute('role', 'status'); s.style.cssText = 'margin:0;font-size:15px'; form.appendChild(s); }
+    s.textContent = text; s.style.display = 'block';
+  }
+  document.addEventListener('submit', function (e) {
+    var form = e.target, join = !!form.closest('#join');
+    if (!join && !(form.closest('footer') && form.elements.email)) return;
+    if (!URL_ && !join) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var el = form.elements, data = new URLSearchParams({ email: el.email.value, first: el.first ? el.first.value : '', last: el.last ? el.last.value : '', source: join ? 'join' : 'footer' });
+    if (!URL_) {
+      location.href = 'mailto:' + US + '?subject=' + encodeURIComponent('Join IDEAL') + '&body=' + encodeURIComponent('Name: ' + data.get('first') + ' ' + data.get('last') + '\nEmail: ' + data.get('email'));
+      say(form, 'Send the email that opens to finish joining.');
+      return;
+    }
+    var button = form.querySelector('[type="submit"]'); button.disabled = true;
+    say(form, 'Sending…');
+    fetch(URL_, { method: 'POST', body: data }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok) throw 0;
+      form.reset(); say(form, 'Thanks for joining. Check your inbox.');
+    }).catch(function () { say(form, 'That did not go through. Please email ' + US + '.'); }).then(function () { button.disabled = false; });
+  }, true);
+})();
+</script>
 <script id="phone-menu">
 document.addEventListener('click', function (e) {
   var b = e.target.closest('.menu-btn');
