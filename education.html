@@ -40,9 +40,13 @@ footer .go{transition:opacity .2s}footer form:has(input:placeholder-shown) .go{o
 /* Tiny renderer for the IDEAL pages: fills {{ }} placeholders, repeats and shows blocks, and updates in place. */
 class DCLogic {
   constructor() { this.state = {}; }
-  setState(change) { Object.assign(this.state, change); render(); }
+  setState(change) { if (change.barClosed) remember('1'); Object.assign(this.state, change); render(); }
 }
 var component, template, root;
+/* A closed announcement stays closed from page to page, and comes back on reload. */
+function remember(value) { try { if (value) sessionStorage.setItem('barClosed', value); else sessionStorage.removeItem('barClosed'); } catch (e) {} }
+function remembered() { try { return sessionStorage.getItem('barClosed') === '1'; } catch (e) { return false; } }
+addEventListener('pageshow', function (e) { if (e.persisted && component && remembered()) component.setState({ barClosed: true }); });
 function lookup(scope, path) {
   return path.replace(/[{}]/g, '').trim().split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, scope);
 }
@@ -109,6 +113,9 @@ function mount(Logic) {
   root = document.getElementById('app');
   template = document.getElementById('page').innerHTML.trim();
   component = new Logic();
+  var nav = performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'reload') remember('');
+  else if (remembered()) component.state = Object.assign({}, component.state, { barClosed: true });
   render();
   if (location.hash) { var target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
 }
