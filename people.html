@@ -88,6 +88,8 @@ function patch(parent, next) {
     if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { parent.replaceChild(n, o); wire(n); return; }
     if (o.nodeType === 3) { if (o.textContent !== n.textContent) o.textContent = n.textContent; return; }
     if (o.nodeType !== 1) return;
+    /* a new video gets a new frame, so Back still works */
+    if (o.nodeName === 'IFRAME' && o.getAttribute('src') !== n.getAttribute('src')) { parent.replaceChild(n, o); wire(n); return; }
     Array.from(o.attributes).forEach(function (a) { if (!n.hasAttribute(a.name) && a.name !== 'open') o.removeAttribute(a.name); });
     Array.from(n.attributes).forEach(function (a) { if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); });
     EVENTS.forEach(function (e) { o[e] = n['_' + e] || null; });

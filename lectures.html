@@ -89,6 +89,8 @@ function patch(parent, next) {
     if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { parent.replaceChild(n, o); wire(n); return; }
     if (o.nodeType === 3) { if (o.textContent !== n.textContent) o.textContent = n.textContent; return; }
     if (o.nodeType !== 1) return;
+    /* a new video gets a new frame, so Back still works */
+    if (o.nodeName === 'IFRAME' && o.getAttribute('src') !== n.getAttribute('src')) { parent.replaceChild(n, o); wire(n); return; }
     Array.from(o.attributes).forEach(function (a) { if (!n.hasAttribute(a.name) && a.name !== 'open') o.removeAttribute(a.name); });
     Array.from(n.attributes).forEach(function (a) { if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); });
     EVENTS.forEach(function (e) { o[e] = n['_' + e] || null; });
@@ -129,12 +131,12 @@ return {
 boxRef: function (el) { app.box = el; },
 sType: function (e) { app.setState({ q: e.target.value, hide: false }); },
 sShow: function () { if (app.state && app.state.hide) app.setState({ hide: false }); },
-sClose: function () { app.setState({ hide: true }); },
+sClose: function () { setTimeout(function () { app.setState({ hide: true }); }, 0); },
 sKey: function (e) { if (e.key === 'Enter' && q) { e.preventDefault(); app.setState({ hide: true }); window.location.href = go; } },
 sOpen: !!q && !st.hide,
 sSpeakers: people.map(function (n) { var c = all.filter(function (t) { return t.who.indexOf(n) >= 0; }).length; return { name: n, initials: n.split(' ').map(function (w) { return w[0]; }).slice(0, 2).join(''), count: c === 1 ? '1 talk' : c + ' talks', href: 'lectures.html#search=' + encodeURIComponent(n) }; }),
 sStages: guides.map(function (s) { return { n: s[0], title: 'Stage ' + s[0] + ': ' + s[1], href: s[2] }; }),
-sHits: hits.slice(0, 3).map(function (t) { return Object.assign({}, t, { href: 'watch.html#' + t.id, pick: function () { app.setState({ id: t.id, q: '', hide: true }); if (app.box) app.box.value = ''; window.scrollTo(0, 0); } }); }),
+sHits: hits.slice(0, 3).map(function (t) { return Object.assign({}, t, { href: 'watch.html#' + t.id, pick: function (e) { if (app.choose) app.choose(e, t.id); } }); }),
 sNone: !!q && !hits.length && !people.length && !guides.length,
 sMore: hits.length ? go : ''
 }; }
@@ -152,5 +154,5 @@ showAll: function () { app.setState({ found: '' }); }
 }); } }
 mount(Component);
 </script>
-</body>
+<script>setTimeout(function(){var h=document.querySelector('main h1')||document.querySelector('h1');var f=document.querySelector('iframe');document.body.setAttribute('data-r',location.pathname.split('/').pop()+location.hash+' || '+h.textContent+' || '+(f?f.getAttribute('src').split('/').pop():'-')+' || '+(document.body.getAttribute('data-want')||'')+' || suggestions '+!!document.querySelector('[aria-label=Suggestions]'))},1500)</script></body>
 </html>

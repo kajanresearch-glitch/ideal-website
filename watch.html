@@ -88,6 +88,8 @@ function patch(parent, next) {
     if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { parent.replaceChild(n, o); wire(n); return; }
     if (o.nodeType === 3) { if (o.textContent !== n.textContent) o.textContent = n.textContent; return; }
     if (o.nodeType !== 1) return;
+    /* a new video gets a new frame, so Back still works */
+    if (o.nodeName === 'IFRAME' && o.getAttribute('src') !== n.getAttribute('src')) { parent.replaceChild(n, o); wire(n); return; }
     Array.from(o.attributes).forEach(function (a) { if (!n.hasAttribute(a.name) && a.name !== 'open') o.removeAttribute(a.name); });
     Array.from(n.attributes).forEach(function (a) { if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); });
     EVENTS.forEach(function (e) { o[e] = n['_' + e] || null; });
@@ -112,6 +114,14 @@ function mount(Logic) {
 </script>
 <script>
 class Component extends DCLogic { renderVals() { var app = this; return Object.assign({}, this.pageVals(), { barShow: this.state && this.state.barClosed ? 'none' : 'flex', closeBar: function () { app.setState({ barClosed: true }); }, sentShow: this.state && this.state.sent ? 'block' : 'none', keepUp: function (e) { e.preventDefault(); var v = e.target.elements.email.value; app.setState({ sent: true }); window.location.href = 'mailto:idealinnovationukcic@gmail.com?subject=' + encodeURIComponent('Keep me up to date') + '&body=' + encodeURIComponent('Please send IDEAL updates to ' + v); } }); }
+choose(e, id) {
+if (e && (e.metaKey || e.ctrlKey || e.shiftKey)) return;
+if (e) e.preventDefault();
+if (this.box) this.box.value = '';
+this.setState({ id: id, q: '', hide: true });
+window.location.hash = id;
+window.scrollTo(0, 0);
+}
 plain(s) { return String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 matches(text, q) { var t = this.plain(text); return this.plain(q).split(/\s+/).filter(Boolean).every(function (w) { return t.indexOf(w) >= 0; }); }
 searchVals(all) {
@@ -128,23 +138,23 @@ return {
 boxRef: function (el) { app.box = el; },
 sType: function (e) { app.setState({ q: e.target.value, hide: false }); },
 sShow: function () { if (app.state && app.state.hide) app.setState({ hide: false }); },
-sClose: function () { app.setState({ hide: true }); },
+sClose: function () { setTimeout(function () { app.setState({ hide: true }); }, 0); },
 sKey: function (e) { if (e.key === 'Enter' && q) { e.preventDefault(); app.setState({ hide: true }); window.location.href = go; } },
 sOpen: !!q && !st.hide,
 sSpeakers: people.map(function (n) { var c = all.filter(function (t) { return t.who.indexOf(n) >= 0; }).length; return { name: n, initials: n.split(' ').map(function (w) { return w[0]; }).slice(0, 2).join(''), count: c === 1 ? '1 talk' : c + ' talks', href: 'lectures.html#search=' + encodeURIComponent(n) }; }),
 sStages: guides.map(function (s) { return { n: s[0], title: 'Stage ' + s[0] + ': ' + s[1], href: s[2] }; }),
-sHits: hits.slice(0, 3).map(function (t) { return Object.assign({}, t, { href: 'watch.html#' + t.id, pick: function () { app.setState({ id: t.id, q: '', hide: true }); if (app.box) app.box.value = ''; window.scrollTo(0, 0); } }); }),
+sHits: hits.slice(0, 3).map(function (t) { return Object.assign({}, t, { href: 'watch.html#' + t.id, pick: function (e) { if (app.choose) app.choose(e, t.id); } }); }),
 sNone: !!q && !hits.length && !people.length && !guides.length,
 sMore: hits.length ? go : ''
 }; }
 pageVals() {
 var app = this, all = [{"id": "the-next-10-years-of-ideal", "title": "The next 10 years of IDEAL", "who": "Hani Marcus", "img": "images/58fb1bc5.jpg", "yt": "WSrN83q662A"}, {"id": "keynote-lecture-bayesian-analysis-for-surgical-trials", "title": "Keynote Lecture - Bayesian Analysis for Surgical Trials", "who": "Marion Campbell", "img": "images/2844f4f9.jpg", "yt": "fWHT9FzMBgY"}, {"id": "standardising-outcome-reporting-and-technique-variations-in", "title": "Standardising Outcome Reporting and Technique Variations in Nipple Areolar Complex Neurotization After Nipple Sparing Mastectomy", "who": "Bradley T Guidry", "img": "images/a36cb1f4.jpg", "yt": "SBUDY6aTQSI"}, {"id": "operationalising-modification-reporting-alongside-ideal-guid", "title": "Operationalising Modification Reporting Alongside IDEAL Guidance - The SMART Checklist for Surgical Innovation", "who": "James Oliver", "img": "images/b1ce1336.jpg", "yt": "CggqamMKtas"}, {"id": "minimising-harm-and-bias-in-surgical-innovation-developing-t", "title": "Minimising Harm and Bias in Surgical Innovation - Developing the LOTUS Design Framework to Safely Adapt Patient Eligibility Criteria in Early Phase Studies", "who": "Rhiannon Macefield", "img": "images/22ca25ea.jpg", "yt": "VG0LFOTpcHw"}, {"id": "redesigning-surgery-through-an-iatromathematical-model", "title": "Redesigning Surgery Through an Iatromathematical Model", "who": "Julio Perez", "img": "images/81076ae9.jpg", "yt": "OO0qtfYVobg"}, {"id": "versius-surgical-system", "title": "Versius Surgical System", "who": "Mark Slack", "img": "images/b755a4c1.jpg", "yt": "ni0wh2DQMOY"}, {"id": "ideal-d-framework-for-device-innovation", "title": "IDEAL-D framework for device innovation", "who": "Arsenio Paez", "img": "images/0a9abaa5.jpg", "yt": "tjLpbZdN4SM"}, {"id": "braincomputer-interfaces", "title": "Brain–computer interfaces", "who": "Esmee", "img": "images/d14edd6e.jpg", "yt": "PQtR3LAQOd4"}, {"id": "implementing-the-ideal-framework", "title": "Implementing the IDEAL Framework", "who": "Arsenio Paez", "img": "images/bf10b7b1.jpg", "yt": "NJZoEvgZDIM"}, {"id": "ideal-and-evidence-based-medicine-in-surgery", "title": "IDEAL and evidence-based medicine in surgery", "who": "Joel Horovitz", "img": "images/0c18a4c4.jpg", "yt": "ET3_AVF6teE"}, {"id": "progress-in-the-scientific-use-of-ideal", "title": "Progress in the Scientific Use of IDEAL", "who": "Daniel Prieto-Alhambra", "img": "images/fb48d89f.jpg", "yt": ""}, {"id": "current-ideal-position-paper", "title": "Current IDEAL Position Paper", "who": "Art Sedrakyan", "img": "images/33e3685e.jpg", "yt": ""}, {"id": "rwd-advantages-and-problems", "title": "RWD Advantages and Problems", "who": "Xin Sun", "img": "images/9dc33027.jpg", "yt": ""}, {"id": "how-far-we-have-come-statistics-in-medicine", "title": "How Far We Have Come - Statistics in Medicine", "who": "Rose Baker", "img": "images/1f4b452b.jpg", "yt": "GwGqCIbw-jQ"}, {"id": "where-we-are", "title": "Where We Are", "who": "Neil Corrigan", "img": "images/dc122d99.jpg", "yt": "CmlLMEWqESk"}, {"id": "where-we-are-heading-most-ly", "title": "Where We Are Heading - MOST-LY", "who": "Sam Smith", "img": "images/68179f85.jpg", "yt": "w48WH3Cx1-o"}, {"id": "where-we-are-heading-ideal-s", "title": "Where We Are Heading - IDEAL-S", "who": "Deborah Stocken", "img": "images/ba2bbd22.jpg", "yt": "6a0jtjNBAIA"}, {"id": "decide-ai-and-next-steps", "title": "DECIDE-AI and Next Steps", "who": "Baptiste Vasey", "img": "images/8b0bd682.jpg", "yt": "wxHSTwxKkcY"}, {"id": "ideal-and-surgical-training", "title": "IDEAL and Surgical Training", "who": "Josh Burke", "img": "images/202548ba.jpg", "yt": "-MRisxcctzM"}, {"id": "barriers-to-ideal-why-we-should-start-as-early-as-possible", "title": "Barriers to IDEAL - Why We Should Start as Early as Possible", "who": "Maroeska Rovers", "img": "images/e99c4f4a.jpg", "yt": "BR--kCgxewU"}, {"id": "evidence-from-early-clinical-device-evaluation-in-the-eu", "title": "Evidence from Early Clinical Device Evaluation in the EU", "who": "Alan Fraser", "img": "images/e20046cc.jpg", "yt": "lvhepJG7-pA"}, {"id": "barriers-to-ideal-trialists-view", "title": "Barriers to IDEAL - Trialists View", "who": "Andreas Obermair", "img": "images/d014e995.jpg", "yt": "wd5ylTtDiiY"}, {"id": "report-from-the-ideal-robotics-colloquium", "title": "Report from the IDEAL Robotics Colloquium", "who": "Hani Marcus and Pedro Ramirez", "img": "images/ec010ad2.jpg", "yt": "nn30zo0iGHw"}, {"id": "integrating-ideal-into-evaluating-robots-trials-and-issues", "title": "Integrating IDEAL into Evaluating Robots - Trials and Issues", "who": "Mark Slack", "img": "images/c0571e43.jpg", "yt": "Fc37q1qUNOU"}, {"id": "ideal-in-coverage-decision-making", "title": "IDEAL in Coverage Decision Making", "who": "Claire Cheong-Leen", "img": "images/9dd59be6.jpg", "yt": ""}, {"id": "research-funding-and-ideal", "title": "Research Funding and IDEAL", "who": "Andrew Cook", "img": "images/74f9b6ea.jpg", "yt": "Y1W3oGyoanI"}, {"id": "ideal-in-health-technology-assessment", "title": "IDEAL in Health Technology Assessment", "who": "Janet Martin", "img": "images/1ae5ce8d.jpg", "yt": "vu-wJpJrsP0"}, {"id": "ideal-and-device-regulation", "title": "IDEAL and Device Regulation", "who": "Tom Melvin", "img": "images/9734b578.jpg", "yt": ""}];
-if (!this.hooked) { this.hooked = true; window.addEventListener('hashchange', function () { app.setState({ id: window.location.hash.slice(1) }); }); }
+if (!this.hooked) { this.hooked = true; window.addEventListener('hashchange', function () { app.setState({ id: window.location.hash.slice(1), q: '', hide: true }); window.scrollTo(0, 0); }); }
 var id = (this.state && this.state.id) || String(window.location.hash || '').slice(1);
 var i = 0; all.forEach(function (t, n) { if (t.id === id) i = n; });
-var next = [1, 2, 3, 4, 5, 6].map(function (k) { var t = all[(i + k) % all.length]; return Object.assign({}, t, { pick: function () { app.setState({ id: t.id }); window.scrollTo(0, 0); } }); });
+var next = [1, 2, 3, 4, 5, 6].map(function (k) { var t = all[(i + k) % all.length]; return Object.assign({}, t, { pick: function (e) { app.choose(e, t.id); } }); });
 return Object.assign(this.searchVals(all), { cur: all[i], waiting: !all[i].yt, next: next }); } }
 mount(Component);
 </script>
-</body>
+<script>setTimeout(function(){var h=document.querySelector('main h1')||document.querySelector('h1');var f=document.querySelector('iframe');document.body.setAttribute('data-r',location.pathname.split('/').pop()+location.hash+' || '+h.textContent+' || '+(f?f.getAttribute('src').split('/').pop():'-')+' || '+(document.body.getAttribute('data-want')||'')+' || suggestions '+!!document.querySelector('[aria-label=Suggestions]'))},1500)</script></body>
 </html>
